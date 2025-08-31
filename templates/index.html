@@ -1,0 +1,144 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="jumbotron text-center p-5 mb-5">
+            <div class="display-4 mb-4">
+                <i class="fas fa-heart text-danger pulse-icon me-3"></i>
+                Blood & Organ Donation Portal
+            </div>
+            <p class="lead fs-5 mb-4">Save lives by donating blood and organs. Connect donors with recipients in need through our secure platform.</p>
+            <div class="row text-center mb-4">
+                <div class="col-md-4">
+                    <div class="stats-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h4>1000+</h4>
+                    <p>Registered Donors</p>
+                </div>
+                <div class="col-md-4">
+                    <div class="stats-icon">
+                        <i class="fas fa-tint"></i>
+                    </div>
+                    <h4>500+</h4>
+                    <p>Lives Saved</p>
+                </div>
+                <div class="col-md-4">
+                    <div class="stats-icon">
+                        <i class="fas fa-hospital"></i>
+                    </div>
+                    <h4>50+</h4>
+                    <p>Partner Hospitals</p>
+                </div>
+            </div>
+            {% if not current_user.is_authenticated %}
+                <div class="d-flex justify-content-center gap-3">
+                    <a class="btn btn-primary btn-lg" href="{{ url_for('register') }}">
+                        <i class="fas fa-user-plus me-2"></i>Join as Donor
+                    </a>
+                    <a class="btn btn-outline-primary btn-lg" href="{{ url_for('login') }}">
+                        <i class="fas fa-sign-in-alt me-2"></i>Login
+                    </a>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="mb-0">
+                <i class="fas fa-list-alt me-2 text-primary"></i>
+                Available Donations
+            </h2>
+            <span class="badge bg-primary fs-6">{{ donations|length }} Active</span>
+        </div>
+        
+        {% if donations %}
+            <div class="row">
+                {% for donation in donations %}
+                    <div class="col-md-4 mb-4">
+                        <div class="card donation-card h-100">
+                            <div class="card-body text-center">
+                                <div class="mb-3">
+                                    {% if donation.donation_type == 'blood' %}
+                                        <i class="fas fa-tint fa-3x text-danger"></i>
+                                    {% else %}
+                                        <i class="fas fa-heart fa-3x text-success"></i>
+                                    {% endif %}
+                                </div>
+                                <h5 class="card-title text-capitalize fw-bold">
+                                    {{ donation.donation_type }} Donation
+                                </h5>
+                                {% if donation.blood_type %}
+                                    <div class="mb-2">
+                                        <span class="badge bg-danger fs-6">{{ donation.blood_type }}</span>
+                                    </div>
+                                {% endif %}
+                                {% if donation.organ_type %}
+                                    <div class="mb-2">
+                                        <span class="badge bg-success fs-6">{{ donation.organ_type }}</span>
+                                    </div>
+                                {% endif %}
+                                <div class="mb-3">
+                                    <span class="badge bg-success">{{ donation.status.title() }}</span>
+                                </div>
+                                <small class="text-muted d-block mb-2">
+                                    <i class="fas fa-calendar-alt me-1"></i>
+                                    {{ donation.created_at.strftime('%B %d, %Y') }}
+                                </small>
+                                {% if current_user.is_authenticated and current_user.user_type in ['recipient', 'hospital'] %}
+                                    <a href="{{ url_for('contact_donor', donation_id=donation.id) }}" class="btn btn-sm btn-outline-primary">
+                                        <i class="fas fa-envelope me-1"></i>Contact
+                                    </a>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="text-center py-5">
+                <i class="fas fa-search fa-4x text-muted mb-3"></i>
+                <h4 class="text-muted">No donations available at the moment</h4>
+                <p class="text-muted">Be the first to register a donation and save lives!</p>
+                {% if current_user.is_authenticated and current_user.user_type == 'donor' %}
+                    <a href="{{ url_for('donate') }}" class="btn btn-primary">
+                        <i class="fas fa-plus me-2"></i>Register Donation
+                    </a>
+                {% endif %}
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+<div class="row mt-5">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body text-center">
+                <h3 class="mb-4">Why Donate?</h3>
+                <div class="row">
+                    <div class="col-md-4">
+                        <i class="fas fa-heartbeat fa-3x text-danger mb-3"></i>
+                        <h5>Save Lives</h5>
+                        <p>Your donation can save up to 3 lives</p>
+                    </div>
+                    <div class="col-md-4">
+                        <i class="fas fa-clock fa-3x text-warning mb-3"></i>
+                        <h5>Quick Process</h5>
+                        <p>Simple registration in just a few minutes</p>
+                    </div>
+                    <div class="col-md-4">
+                        <i class="fas fa-shield-alt fa-3x text-success mb-3"></i>
+                        <h5>Safe & Secure</h5>
+                        <p>Your data is protected and confidential</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

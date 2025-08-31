@@ -1,0 +1,85 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h3 class="mb-0">
+                    <i class="fas fa-search me-2"></i>Search Donations
+                </h3>
+            </div>
+            <div class="card-body">
+                <form method="GET" action="{{ url_for('index') }}">
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <label class="form-label fw-bold">Search Keywords</label>
+                            <input type="text" name="search" class="form-control" placeholder="Search organ types...">
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label class="form-label fw-bold">Donation Type</label>
+                            <select name="donation_type" class="form-control">
+                                <option value="">All Types</option>
+                                <option value="blood">Blood</option>
+                                <option value="organ">Organ</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label class="form-label fw-bold">Blood Type</label>
+                            <select name="blood_type" class="form-control">
+                                <option value="">All Blood Types</option>
+                                <option value="A+">A+</option>
+                                <option value="A-">A-</option>
+                                <option value="B+">B+</option>
+                                <option value="B-">B-</option>
+                                <option value="AB+">AB+</option>
+                                <option value="AB-">AB-</option>
+                                <option value="O+">O+</option>
+                                <option value="O-">O-</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-search me-2"></i>Search
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h4 class="mb-0">Quick Filters</h4>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <h6>Blood Types</h6>
+                        <div class="d-flex flex-wrap gap-2">
+                            <a href="{{ url_for('index', blood_type='O-') }}" class="btn btn-outline-danger btn-sm">O- (Universal)</a>
+                            <a href="{{ url_for('index', blood_type='O+') }}" class="btn btn-outline-danger btn-sm">O+</a>
+                            <a href="{{ url_for('index', blood_type='A+') }}" class="btn btn-outline-danger btn-sm">A+</a>
+                            <a href="{{ url_for('index', blood_type='B+') }}" class="btn btn-outline-danger btn-sm">B+</a>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <h6>Donation Types</h6>
+                        <div class="d-flex gap-2">
+                            <a href="{{ url_for('index', donation_type='blood') }}" class="btn btn-outline-primary btn-sm">
+                                <i class="fas fa-tint me-1"></i>Blood
+                            </a>
+                            <a href="{{ url_for('index', donation_type='organ') }}" class="btn btn-outline-success btn-sm">
+                                <i class="fas fa-heart me-1"></i>Organs
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

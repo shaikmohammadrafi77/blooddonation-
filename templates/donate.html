@@ -1,0 +1,102 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="card">
+            <div class="card-header text-center">
+                <i class="fas fa-hand-holding-heart fa-2x mb-2"></i>
+                <h3 class="mb-0">Register Your Donation</h3>
+                <p class="mb-0 text-light">Help save lives by registering your donation</p>
+            </div>
+            <div class="card-body p-4">
+                <form method="POST">
+                    {{ form.hidden_tag() }}
+                    <div class="mb-4">
+                        {{ form.donation_type.label(class="form-label fw-bold") }}
+                        <div class="input-group">
+                            <span class="input-group-text">
+                                <i class="fas fa-hand-holding-heart"></i>
+                            </span>
+                            {{ form.donation_type(class="form-control", id="donation_type") }}
+                        </div>
+                        <small class="form-text text-muted">
+                            <i class="fas fa-info-circle me-1"></i>
+                            Choose the type of donation you want to register
+                        </small>
+                    </div>
+                    
+                    <div class="mb-4" id="blood_type_div">
+                        {{ form.blood_type.label(class="form-label fw-bold") }}
+                        <div class="input-group">
+                            <span class="input-group-text">
+                                <i class="fas fa-tint text-danger"></i>
+                            </span>
+                            {{ form.blood_type(class="form-control") }}
+                        </div>
+                        <small class="form-text text-muted">
+                            <i class="fas fa-info-circle me-1"></i>
+                            Select your blood type for compatibility matching
+                        </small>
+                    </div>
+                    
+                    <div class="mb-4" id="organ_type_div" style="display: none;">
+                        {{ form.organ_type.label(class="form-label fw-bold") }}
+                        <div class="input-group">
+                            <span class="input-group-text">
+                                <i class="fas fa-heart text-success"></i>
+                            </span>
+                            {{ form.organ_type(class="form-control", placeholder="e.g., Kidney, Liver, Heart") }}
+                        </div>
+                        <small class="form-text text-muted">
+                            <i class="fas fa-info-circle me-1"></i>
+                            Specify the organ you wish to donate
+                        </small>
+                    </div>
+                    
+                    <div class="d-grid">
+                        {{ form.submit(class="btn btn-primary btn-lg") }}
+                    </div>
+                </form>
+                
+                <div class="mt-4 p-3 bg-light rounded">
+                    <h6 class="fw-bold mb-2">
+                        <i class="fas fa-info-circle text-info me-1"></i>
+                        Important Information
+                    </h6>
+                    <ul class="list-unstyled mb-0">
+                        <li><i class="fas fa-check text-success me-2"></i>All donations are voluntary</li>
+                        <li><i class="fas fa-check text-success me-2"></i>Medical screening will be conducted</li>
+                        <li><i class="fas fa-check text-success me-2"></i>Your privacy is protected</li>
+                        <li><i class="fas fa-check text-success me-2"></i>You can withdraw at any time</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const donationType = document.getElementById('donation_type');
+    const bloodDiv = document.getElementById('blood_type_div');
+    const organDiv = document.getElementById('organ_type_div');
+    
+    function toggleFields() {
+        if (donationType.value === 'blood') {
+            bloodDiv.style.display = 'block';
+            organDiv.style.display = 'none';
+            bloodDiv.classList.add('fade-in-up');
+        } else if (donationType.value === 'organ') {
+            bloodDiv.style.display = 'none';
+            organDiv.style.display = 'block';
+            organDiv.classList.add('fade-in-up');
+        }
+    }
+    
+    donationType.addEventListener('change', toggleFields);
+    toggleFields(); // Initial call
+});
+</script>
+{% endblock %}
